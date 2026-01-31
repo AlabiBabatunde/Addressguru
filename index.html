@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Global Address & Zip Search</title>
+
+  <!-- Leaflet (OpenStreetMap) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script defer src="/static/app.js"></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">📍</div>
+      <div>
+        <h1 id="t_title">Address Search</h1>
+        <p id="t_subtitle">Search any address or zip code worldwide</p>
+      </div>
+    </div>
+
+    <div class="lang">
+      <label for="langSelect" class="sr-only">Language</label>
+      <select id="langSelect" aria-label="Language">
+        <option value="en" selected>EN</option>
+        <option value="fr">FR</option>
+        <option value="es">ES</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <form id="searchForm" class="search" autocomplete="off">
+        <input
+          id="query"
+          type="text"
+          placeholder="Enter address or zip code…"
+          aria-label="Search address or zip code"
+        />
+        <button id="btnSearch" type="submit">Search</button>
+      </form>
+
+      <div class="meta">
+        <button id="btnUseMyLocation" type="button" class="secondary">
+          Use My Location
+        </button>
+        <span id="status" class="status"></span>
+      </div>
+
+      <div class="card">
+        <h2 id="t_results">Results</h2>
+        <div id="results" class="results"></div>
+      </div>
+
+      <div class="card">
+        <h2 id="t_directions">Directions</h2>
+        <div class="directionsRow">
+          <div class="directionsInfo" id="routeInfo">No route yet.</div>
+          <button id="btnClearRoute" type="button" class="secondary">Clear</button>
+        </div>
+        <ol id="routeSteps" class="steps"></ol>
+      </div>
+    </section>
+
+    <section class="mapWrap">
+      <div id="map" class="map" role="application" aria-label="Map"></div>
+      <div class="hint" id="t_hint">
+        Tip: search, select a result, then “Get Directions”.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>
+      Data © OpenStreetMap contributors • Search by Nominatim • Routing by OSRM
+    </small>
+  </footer>
+</body>
+</html>
